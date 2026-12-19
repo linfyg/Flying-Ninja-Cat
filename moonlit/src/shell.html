@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1220">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>飞天忍者猫 · 月夜行</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffd790'/%3E%3Cpath d='M5 24 6 6 13 12 20 12 26 6 27 24Z' fill='%23101a2b'/%3E%3Cpath stroke='%23ffecca' stroke-width='3' d='M10 18h3m6 0h3'/%3E%3C/svg%3E">
+  <style>/* @style */</style>
+</head>
+<body>
+  <main class="machine">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#ffda92"/><path d="M5 25 6 7 14 14Q18 12 22 14L30 7 31 25Q23 35 5 25" fill="#162133"/><path d="M10 19 15 20M21 20 26 19" stroke="#fff1c2" stroke-width="3.5" stroke-linecap="round"/><path d="M10 27Q18 29 28 25L23 30 13 31Z" fill="#f87658"/></svg>
+        <strong>飞天忍者猫</strong>
+      </div>
+      <div id="game-controls" role="group" aria-label="游戏控制" hidden>
+        <button id="autopilot-button" aria-pressed="false" title="自动通关 (A)"><i></i><span>自动关</span></button>
+        <button id="rescue-button" aria-pressed="true" title="独立救援 (S)"><i></i><span>救援开</span></button>
+        <button id="speed-button" title="切换倍速 (F)"><svg viewBox="0 0 20 20"><path d="m3 5 5 5-5 5m8-10 5 5-5 5"/></svg><span>1×</span></button>
+        <button id="pause-button" aria-pressed="false" title="暂停或继续 (P)"><svg viewBox="0 0 20 20"><path d="M6 4v12m8-12v12"/></svg><span>暂停</span></button>
+        <button id="mute-button" aria-pressed="false" title="切换声音 (M)"><svg viewBox="0 0 20 20"><path d="M3 8h3l5-4v12l-5-4H3Zm11-1q3 3 0 6m2-9q6 6 0 12"/></svg><span>声音</span></button>
+        <button id="restart-button" title="重新开始 (R)" aria-label="重新开始"><svg viewBox="0 0 20 20"><path d="M3 3v5h5M3.5 8A7 7 0 1 1 4 14"/></svg></button>
+      </div>
+    </header>
+    <div class="game-shell">
+      <canvas id="game" width="960" height="540" tabindex="0" role="application" aria-label="点击或按空格跳跃，空中再按住发射钩索。"></canvas>
+      <section class="intro" id="intro" hidden>
+        <div class="eyebrow"><b></b> MOONLIT RUN</div>
+        <h1>月夜行</h1>
+        <p>跃过屋脊，借钩索荡过高塔。</p>
+        <div class="actions">
+          <button id="play" class="primary"><svg viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M5 2 18 10 5 18Z"/></svg>开始游戏</button>
+          <button id="auto-play">自动通关</button>
+        </div>
+      </section>
+      <section id="pause-overlay" class="overlay" hidden>
+        <div class="eyebrow">PAUSED</div>
+        <h2>已暂停</h2>
+        <button id="resume-button" class="primary">继续游戏</button>
+        <small>空格或 P 键继续</small>
+      </section>
+      <section id="result" class="overlay" hidden>
+        <div class="eyebrow" id="result-tag"></div>
+        <h2 id="result-title"></h2>
+        <strong id="result-score"></strong>
+        <p id="result-detail"></p>
+        <button id="again" class="primary">再来一局</button>
+      </section>
+      <div id="status" aria-live="polite" class="sr-only">正在载入</div>
+    </div>
+    <footer>
+      <div id="hint"><kbd>空格</kbd> 或点击跳跃 <em>·</em> 空中再按住出钩</div>
+      <div id="autopilot-panel" hidden><strong id="autopilot-mode"></strong><span id="autopilot-detail"></span><span id="autopilot-stats"></span></div>
+      <div class="foot-buttons">
+        <button id="help-open"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M7.5 7.5a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1-1.5 2M10 14v.1"/></svg>玩法</button>
+        <button id="pack-open"><svg viewBox="0 0 20 20"><path d="M2 16h16V6h-8L8 4H2Zm8-8v6m-2-2 2 2 2-2"/></svg>素材备份</button>
+      </div>
+    </footer>
+    <div class="orientation-gate">请将设备转为横屏后游玩</div>
+  </main>
+  <dialog id="help-dialog">
+    <div class="dialog-head"><h2>玩法与按键</h2><button class="close" aria-label="关闭">×</button></div>
+    <p>看准屋顶边缘再起跳。猫在空中时，再按住鼠标左键或空格发射钩索。钩索会斜向右上方飞出。等楼顶发亮的横梁进入射程再按，抓稳后保持按下，摆到高处再松开。遇到下一座塔，再次按住。</p>
+    <div class="key-list"><span><kbd>A</kbd> 自动通关</span><span><kbd>S</kbd> 防坠救援</span><span><kbd>F</kbd> 1× / 2× / 4×</span><span><kbd>P</kbd> 暂停或继续</span><span><kbd>M</kbd> 切换声音</span><span><kbd>R</kbd> 重新开始</span></div>
+    <p>想自己练习时，关闭自动通关，保留救援。关闭救援后坠落会结束本局。</p>
+    <button class="close primary">知道了</button>
+  </dialog>
+  <dialog id="pack-dialog">
+    <div class="dialog-head"><h2>素材备份</h2><button class="close" aria-label="关闭">×</button></div>
+    <p class="current" id="edition"></p>
+    <p>如果你有旧版素材，选择旧游戏目录里的 <code>assets</code> 文件夹。只读取清单内的 169 张图片与 17 段音频，全部校验通过后可导出单个网页。</p>
+    <div class="pick">
+      <button id="select-files" class="primary">选择 assets 文件夹</button>
+      <input id="folder" type="file" webkitdirectory multiple hidden>
+    </div>
+    <output id="import-report" role="status" aria-live="polite">文件只在当前浏览器中处理，不会上传或修改原文件。请使用有权使用的素材。</output>
+    <details id="failures" hidden><summary>查看未通过的文件</summary><pre id="failure-list"></pre></details>
+    <a id="export" class="primary" download="index.html" hidden>保存离线版 index.html</a>
+    <p class="fine">导出后，把新文件单独放进空文件夹，断网打开并检查画面和声音。确认无误后再备份。浏览器里的最高分和静音设置不随网页迁移。</p>
+  </dialog>
+  <noscript>需要开启 JavaScript 才能运行游戏。</noscript>
+  <script id="local-pack" type="application/json">{}</script>
+  <script>/* @scripts */</script>
+</body>
+</html>

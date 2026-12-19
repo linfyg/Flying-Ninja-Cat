@@ -1,0 +1,12 @@
+{
+  "name": "flying-ninja-cat-moonlit",
+  "version": "1.4.0",
+  "description": "飞天忍者猫 · 月夜行，内置原创画面与音乐的单文件离线版",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check && node --check src/game.js && node --check src/offline.js && node --check src/item-data.js && node --check src/motion.js && node --check assets/night.js && node --check assets/music.js",
+    "test": "node tests/simulation.mjs && node tests/offline.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

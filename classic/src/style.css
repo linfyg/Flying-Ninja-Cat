@@ -1,0 +1,115 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --paper: #fff1d4; --gold: #ffda90; --muted: #9db0be; --line: #344354; --coal: #101b2a; --ice: #a1e8d7 }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 52% 34%, #164858, #091e2a 68%, #071720);
+  color: var(--paper); font: 15px/1.55 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+}
+[hidden] { display: none !important }
+.machine { width: min(960px, 94vw, calc((100svh - 140px) * 16 / 9)); min-width: min(98vw, 570px); position: relative; user-select: none }
+header,footer,.brand,#game-controls,.foot-buttons,.dialog-head,#autopilot-panel { display: flex; align-items: center }
+header,footer,.dialog-head { justify-content: space-between }
+header { margin-bottom: 17px }
+.brand { gap: 10px; font-size: 18px; letter-spacing: .07em }
+#game-controls { gap: 7px }
+button,.primary {
+  color: #d9e4eb; border: 1px solid var(--line); background: #152231; font: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; line-height: 1; border-radius: 9px; padding: 0 13px; height: 37px; display: inline-flex;
+  align-items: center; justify-content: center; gap: 7px; transition: background .16s, transform .16s, border-color .16s; white-space: nowrap;
+  touch-action: manipulation; text-decoration: none;
+}
+button:hover:enabled { background: #243647; border-color: #738ca2 }
+button:active:enabled,.primary:active { transform: translateY(1px) }
+button:focus-visible,.primary:focus-visible { outline: 3px solid #ffce76; outline-offset: 3px }
+button:disabled { opacity: .52; cursor: default }
+button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+button i { background: #75869a; width: 7px; height: 7px; border-radius: 50% }
+button[aria-pressed=true] i { background: currentColor; box-shadow: 0 0 9px #83eacd50 }
+#rescue-button[aria-pressed=true],#autopilot-button[aria-pressed=true] { color: var(--ice); background: #133438; border-color: #295856 }
+#mute-button[aria-pressed=true] svg { opacity: .4 }
+#restart-button { width: 37px; padding: 0 }
+#speed-button { font-variant-numeric: tabular-nums; min-width: 67px }
+.game-shell { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16/9; border-radius: 18px; box-shadow: 0 22px 60px #03090e5c, 0 0 0 1px #4a596a80; container-type: inline-size }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; outline: none }
+.game-shell:fullscreen,.game-shell:-webkit-full-screen { width: 100vw; height: 100dvh; border-radius: 0; display:grid; place-items:center; background: #091422 }
+.game-shell:fullscreen canvas,.game-shell:-webkit-full-screen canvas { width: min(100vw, 177.77778dvh); height: auto }
+.eyebrow { display: flex; align-items: center; gap: 1.3cqw; font: 700 1.27cqw/1.3 system-ui,sans-serif; color: var(--gold); letter-spacing: .29em }
+.eyebrow b { width: 3cqw; height: 2px; background: currentColor }
+.primary { height: 48px; font-size: 16px; border-radius: 10px; padding: 0 24px; font-weight: 700 }
+.primary { background: #ffcf80; color: #22243a; border: 1px solid #ffe0a0; box-shadow: inset 0 -2px #e9a762, 0 5px 18px #0a111c30 }
+.primary:hover:enabled, a.primary:hover { background: #ffdc99; border-color: #fff0b7 }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse,#0b172add,#091828a8); text-align: center; backdrop-filter: blur(4px) }
+.overlay h2 { margin: 1.5cqw 0; font-size: 5cqw; line-height: 1.12; letter-spacing: .1em }
+.overlay p,.overlay small { margin: 1.5cqw 0; font-size: 1.7cqw; color: #c7d6db }
+.overlay button { margin-top: 1.6cqw; height: 5.2cqw; font-size: 1.8cqw; padding: 0 2.9cqw }
+footer { min-height: 58px; color: var(--muted); font-size: 13px; position: relative }
+.foot-buttons { gap: 12px; margin-left: auto }
+.foot-buttons button { background: none; border: 0; font-weight: 500; padding: 0 5px; height: 30px; color: #b1c4d3 }
+.foot-buttons button:hover { color: var(--gold) }
+kbd, code { font-family: inherit; color: #d5e1e5 }
+kbd { border: 1px solid #415160; border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px 2px; font-size: .94em; margin-right: 4px }
+em { margin: 0 7px }
+#autopilot-panel { gap: 16px; font-variant-numeric: tabular-nums }
+#autopilot-mode { color: var(--ice) }
+#autopilot-stats { color: #e8d8b8 }
+#autopilot-detail { max-width: 33vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+dialog { width: min(460px,94vw); max-height: 92svh; color: #d3e2ed; border: 1px solid #3b5664; background: #101e2e; padding: 24px; border-radius: 18px; box-shadow: 0 12px 70px #02091280; line-height: 1.8; font-size: 14px }
+dialog::backdrop { background: #010b19c7; backdrop-filter: blur(6px) }
+dialog h2 { font-size: 22px; margin: 0; color: var(--paper) }
+.dialog-head .close { padding: 0; width: 32px; height: 32px; font-size: 22px; border: 0 }
+dialog button.primary,dialog a.primary { height: 42px; font-size: 15px; width: 100% }
+.key-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0 }
+.key-list kbd { display: inline-block; text-align: center; min-width: 28px; margin-right: 6px }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%) }
+.orientation-gate { display: none }
+@media(max-width:920px), (max-height:560px) {
+  .machine { width: min(97vw, calc((100svh - 95px) * 16 / 9)); min-width: min(98vw, 460px) }
+  #game-controls { gap: 4px }
+  .brand { gap: 6px; font-size: 15px }
+  .brand svg { width: 25px; height: 25px }
+  header { margin-bottom: 9px }
+  button { padding: 0 8px; height: 30px; font-size: 12px; gap: 5px; border-radius: 7px }
+  #restart-button { width: 30px }
+  #speed-button { min-width: 48px }
+  #autopilot-detail { display: none }
+  #autopilot-panel { gap: 9px }
+  .game-shell { border-radius: 11px }
+  footer { min-height: 39px; font-size: 12px }
+  .foot-buttons { gap: 5px }
+}
+@media(max-width:625px), (max-height:410px) {
+  .brand strong, #mute-button span,#pause-button span { display: none }
+  header { margin-bottom: 6px }
+  #game-controls { gap: 4px }
+  .machine { width: min(98vw, calc((100svh - 75px) * 16 / 9)); min-width: min(98vw, 370px) }
+  #hint, #autopilot-stats, .foot-buttons button { font-size: 11px }
+  #autopilot-mode { display: none }
+  #hint em { margin: 0 2px }
+  footer { min-height: 32px }
+}
+@media(orientation:portrait) {
+  .machine { width: 96vw; min-width: 0 }
+  .orientation-gate { display:block; margin-top: 15px; text-align:center; color: var(--gold); font-size: 14px }
+  .brand { display:none }
+  header { justify-content: center }
+  #hint { font-size: 0 }
+  #hint kbd { display:none }
+}
+
+.brand small { color:#9bdccc; border:1px solid #365d66; font-size:11px; padding:1px 6px; border-radius:6px }
+#hint { display:flex; align-items:center; gap:9px }
+#hint button { height:36px; padding:0 16px; font-size:14px; border-radius:9px }
+#hint span { margin-left:6px; font-size:12px }
+@media(max-width:920px), (max-height:560px) {
+  #hint span,.brand small { display:none }
+  #hint button { height:29px; padding:0 11px; font-size:12px }
+}
+@media(max-width:510px) {
+  #hint { gap:4px }
+  #hint button { padding:0 7px }
+  .foot-buttons { margin-left:0 }
+  footer { flex-wrap:wrap }
+}
+
+#rescue-flash { position:absolute; top:4%; left:50%; transform:translateX(-50%); background:#091e2ce0; padding:.5cqw 1.8cqw; color:#aaf6da; border-radius:1cqw; font-size:clamp(12px,1.75cqw,18px); font-weight:700; pointer-events:none }

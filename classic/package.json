@@ -1,0 +1,12 @@
+{
+  "name": "flying-ninja-cat-classic",
+  "version": "1.4.0",
+  "description": "飞天忍者猫 · 经典版，内置本地原图和配乐的单文件离线版",
+  "private": true,
+  "scripts": {
+    "build": "python tools/build.py",
+    "check": "python tools/build.py --check && node --check src/game.js && node --check src/offline.js && node --check src/item-data.js",
+    "test": "node tests/simulation.mjs && node tests/offline.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

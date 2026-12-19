@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1220">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>飞天忍者猫 · 经典版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffd790'/%3E%3Cpath d='M5 24 6 6 13 12 20 12 26 6 27 24Z' fill='%23101a2b'/%3E%3Cpath stroke='%23ffecca' stroke-width='3' d='M10 18h3m6 0h3'/%3E%3C/svg%3E">
+  <style>/* @style */</style>
+</head>
+<body>
+  <main class="machine">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#ffda92"/><path d="M5 25 6 7 14 14Q18 12 22 14L30 7 31 25Q23 35 5 25" fill="#162133"/><path d="M10 19 15 20M21 20 26 19" stroke="#fff1c2" stroke-width="3.5" stroke-linecap="round"/><path d="M10 27Q18 29 28 25L23 30 13 31Z" fill="#f87658"/></svg>
+        <strong>飞天忍者猫</strong><small>经典版</small>
+      </div>
+      <div id="game-controls" role="group" aria-label="游戏控制" hidden>
+        <button id="autopilot-button" aria-pressed="false" title="自动通关 (A)"><i></i><span>自动关</span></button>
+        <button id="rescue-button" aria-pressed="true" title="独立救援 (S)"><i></i><span>救援开</span></button>
+        <button id="speed-button" title="切换倍速 (F)"><svg viewBox="0 0 20 20"><path d="m3 5 5 5-5 5m8-10 5 5-5 5"/></svg><span>1×</span></button>
+        <button id="pause-button" aria-pressed="false" title="暂停或继续 (P)"><svg viewBox="0 0 20 20"><path d="M6 4v12m8-12v12"/></svg><span>暂停</span></button>
+        <button id="mute-button" aria-pressed="false" title="切换声音 (M)"><svg viewBox="0 0 20 20"><path d="M3 8h3l5-4v12l-5-4H3Zm11-1q3 3 0 6m2-9q6 6 0 12"/></svg><span>声音</span></button>
+        <button id="restart-button" title="重新开始 (R)" aria-label="重新开始"><svg viewBox="0 0 20 20"><path d="M3 3v5h5M3.5 8A7 7 0 1 1 4 14"/></svg></button>
+      </div>
+    </header>
+    <div class="game-shell">
+      <canvas id="game" width="960" height="540" tabindex="0" role="application" aria-label="点击或按空格跳跃，空中再按住发射钩索。"></canvas>
+      <div id="rescue-flash" hidden></div>
+      <section id="pause-overlay" class="overlay" hidden>
+        <div class="eyebrow">PAUSED</div>
+        <h2>已暂停</h2>
+        <button id="resume-button" class="primary">继续游戏</button>
+        <small>空格或 P 键继续</small>
+      </section>
+      <div id="status" aria-live="polite" class="sr-only">正在载入</div>
+    </div>
+    <footer>
+      <div id="hint" hidden>
+        <button id="play" title="手动操作，关闭自动模式和救援">原版手动</button>
+        <button id="auto-play" class="primary" title="开启自动模式与防坠救援">一键通关 4×</button>
+        <span id="start-hint">点画面中的「开始游戏」沿用当前设置</span>
+      </div>
+      <div id="autopilot-panel" hidden><strong id="autopilot-mode"></strong><span id="autopilot-detail"></span><span id="autopilot-stats"></span></div>
+      <div class="foot-buttons">
+        <button id="help-open"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M7.5 7.5a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1-1.5 2M10 14v.1"/></svg>玩法与按键</button>
+      </div>
+    </footer>
+    <div class="orientation-gate">请将设备转为横屏后游玩</div>
+  </main>
+  <dialog id="help-dialog">
+    <div class="dialog-head"><h2>玩法与按键</h2><button class="close" aria-label="关闭">×</button></div>
+    <p>看准屋顶边缘再起跳。猫在空中时，再按住鼠标左键或空格发射钩索。钩索会斜向右上方飞出。等大楼的屋顶进入射程再按，抓稳后保持按下，摆到高处再松开。遇到下一座塔，再次按住。</p>
+    <div class="key-list"><span><kbd>A</kbd> 自动通关</span><span><kbd>S</kbd> 防坠救援</span><span><kbd>F</kbd> 1× / 2× / 4×</span><span><kbd>P</kbd> 暂停或继续</span><span><kbd>M</kbd> 切换声音</span><span><kbd>R</kbd> 重新开始</span></div>
+    <p>点画面中的开始按钮，默认手动操作并开启救援。选「原版手动」会关闭自动和救援，坠落即结束。选「一键通关 4×」会同时开启自动和救援。游玩中可分别开关。</p>
+    <button class="close primary">知道了</button>
+  </dialog>
+  <noscript>需要开启 JavaScript 才能运行游戏。</noscript>
+  <script id="local-pack" type="application/json">__MEDIA__</script>
+  <script>/* @scripts */</script>
+</body>
+</html>
